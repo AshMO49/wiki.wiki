@@ -1,4 +1,4 @@
-# :PREREQUISITES:
+# PREREQUISITES:
                          	
 **Source:- https://www.microhost.com/docs/tutorial/how-to-install-latest-mysql-5-7-on-centos-7/**
  
@@ -42,7 +42,7 @@ It is always recommended that you update the system to the latest packages befor
 
 `sudo yum update`
 
-Installing Nginx
+## Installing Nginx
 
 Install Nginx using the CentOS package manager yum as shown below:
 
@@ -56,7 +56,7 @@ After installation, you can check the installed version of the Nginx web server 
 
 
 
-Install phpMyAdmin
+## Install phpMyAdmin
 
 Install phpMyAdmin using the CentOS package manager yum as shown below:
 
@@ -71,32 +71,33 @@ Create a virtual host file named phpMyAdmin.conf in the /etc/nginx/conf.d.
 **`sudo nano /etc/nginx/conf.d/phpMyAdmin.conf`**
 
 
-****server {****
-  ****listen  80;****
-  ****server_name staging-php.inditrunk.com;****
+server {
+  listen  80;
+  server_name staging-php.inditrunk.com;
  
-  ****root   /usr/share/phpMyAdmin;****
-  ****index  index.php index.html;****
+  root   /usr/share/phpMyAdmin;
+  index  index.php index.html;
  
-  ****access_log /var/log/nginx/access.log;****
-  ****error_log /var/log/nginx/error.log;****
+  access_log /var/log/nginx/access.log;
+  error_log /var/log/nginx/error.log;
  
-  ****client_max_body_size 20M;****
-  ****location / {****
-    ****try_files $uri $uri/ /index.php?$args;****
-  ****}****
+  client_max_body_size 20M;
+  location / {
+    try_files $uri $uri/ /index.php?$args;
+  }
  
-  ****location ~ \.php$ {****
-    ****try_files $uri =404;****
-    ****include /etc/nginx/fastcgi_params;****
-    ****fastcgi_pass  127.0.0.1:9000;****
-    ****fastcgi_index   index.php;****
-    ****fastcgi_param PHP_VALUE "upload_max_filesize=128M \n post_max_size=128M";****
-    ****fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;****
-    ****fastcgi_buffer_size 16k;****
-    ****fastcgi_buffers 4 16k;****
-   ****}****
-****}****
+  location ~ \.php$ {
+    try_files $uri =404;
+    include /etc/nginx/fastcgi_params;
+    fastcgi_pass  127.0.0.1:9000;
+    fastcgi_index   index.php;
+    fastcgi_param PHP_VALUE "upload_max_filesize=128M \n post_max_size=128M";
+    fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    fastcgi_buffer_size 16k;
+    fastcgi_buffers 4 16k;
+   }
+}
+
 
 
  
@@ -107,6 +108,7 @@ Next is to restart the php-fpm, As shown as below:
 `sudo systemctl restart php-fpm`
  
 Then after giving the domain name, we can be able to access phpmyadmin as follows:
+
 `sudo chmod 777 /var/lib/php/session/`
 
 Step 1 – Install MySQL on Amazon Linux
