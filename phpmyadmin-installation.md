@@ -3,20 +3,20 @@
 **Source:- https://www.microhost.com/docs/tutorial/how-to-install-latest-mysql-5-7-on-centos-7/**
  
 ## INSTALLATION OF MYSQL:
-**wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm**
+**`wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm`**
  
 You have downloaded the package with above command now for installation of those packages please use the following command:
-**sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm**
+**`sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm`**
  
  
 for the installation of MySql server.
-**sudo yum install mysql-community-server -y **
+**`sudo yum install mysql-community-server -y` **
 the MySQL has been successfully installed. We will start the service of MySQL with the following command.
-**sudo systemctl start mysqld**
+**`sudo systemctl start mysqld`**
 Before proceeding further, we will copy the temporary password with the following command.
-**grep 'temporary password' /var/log/mysqld.log**
+**`grep 'temporary password' /var/log/mysqld.log`**
 Then;
-**sudo mysql_secure_installation**
+**`sudo mysql_secure_installation`**
  
 
 
@@ -29,54 +29,55 @@ Then;
     
 ## Updating System Packages on CentOS
 It is always recommended that you update the system to the latest packages before beginning any major installations. This is done with the command below:
-**sudo yum update**
+**`sudo yum update`**
 Installing Nginx
 Install Nginx using the CentOS package manager yum as shown below:
-**sudo yum install nginx**
+**`sudo yum install nginx`**
  
 Checking Nginx Version
 After installation, you can check the installed version of the Nginx web server on your CentOS 7 server by issuing the following command:
-**sudo nginx -v**
+**`sudo nginx -v`**
 
 
 
 Install phpMyAdmin
 Install phpMyAdmin using the CentOS package manager yum as shown below:
 
-**sudo yum -y install phpmyadmin**
+**`sudo yum -y install phpmyadmin`**
  
 Configure phpMyAdmin
 After successfully installing phpMyAdmin, we are going to create a virtual host configuration as phpMyAdmin does not automatically create one itself.
 Create a virtual host file named phpMyAdmin.conf in the /etc/nginx/conf.d.
-**sudo nano /etc/nginx/conf.d/phpMyAdmin.conf**
+**`sudo nano /etc/nginx/conf.d/phpMyAdmin.conf`**
 
 
-****_**server {**_****
-  ****_**listen  80;**_****
-  ****_**server_name staging-php.inditrunk.com;**_****
+`server {`
+  `listen  80;`
+  `server_name staging-php.inditrunk.com;`
  
-  ****_**root   /usr/share/phpMyAdmin;**_****
-  ****_**index  index.php index.html;**_****
+  `root   /usr/share/phpMyAdmin;`
+  `index  index.php index.html;`
  
-  ****_**access_log /var/log/nginx/access.log;**_****
-  ****_**error_log /var/log/nginx/error.log;**_****
+  `access_log /var/log/nginx/access.log;`
+  `error_log /var/log/nginx/error.log;`
  
-  ****_**client_max_body_size 20M;**_****
-  ****_**location / {**_****
-    ****_**try_files $uri $uri/ /index.php?$args;**_****
-  ****_**}**_****
+  `client_max_body_size 20M;`
+  `location / {`
+    `try_files $uri $uri/ /index.php?$args;`
+  `}`
  
-  ****_**location ~ \.php$ {**_****
-    ****_**try_files $uri =404;**_****
-    ****_**include /etc/nginx/fastcgi_params;**_****
-    ****_**fastcgi_pass  127.0.0.1:9000;**_****
-    ****_**fastcgi_index   index.php;**_****
-    ****_**fastcgi_param PHP_VALUE "upload_max_filesize=128M \n post_max_size=128M";**_****
-    ****_**fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;**_****
-    ****_**fastcgi_buffer_size 16k;**_****
-    ****_**fastcgi_buffers 4 16k;**_****
-   ****_**}**_****
-****_**}**_****
+  `location ~ \.php$ {`
+    `try_files $uri =404;`
+    `include /etc/nginx/fastcgi_params;`
+    `fastcgi_pass  127.0.0.1:9000;`
+    `fastcgi_index   index.php;`
+    `fastcgi_param PHP_VALUE "upload_max_filesize=128M \n post_max_size=128M";`
+    `fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;`
+    `fastcgi_buffer_size 16k;`
+    `fastcgi_buffers 4 16k;`
+   `}`
+`}`
+
  
 **sudo systemctl restart nginx**
  
