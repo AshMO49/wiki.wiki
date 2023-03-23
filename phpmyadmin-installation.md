@@ -51,32 +51,32 @@ Create a virtual host file named phpMyAdmin.conf in the /etc/nginx/conf.d.
 **sudo nano /etc/nginx/conf.d/phpMyAdmin.conf**
 
 
-**server {**
-  **listen  80;**
-  **server_name staging-php.inditrunk.com;**
+****_**server {**_****
+  ****_**listen  80;**_****
+  ****_**server_name staging-php.inditrunk.com;**_****
  
-  **root   /usr/share/phpMyAdmin;**
-  **index  index.php index.html;**
+  ****_**root   /usr/share/phpMyAdmin;**_****
+  ****_**index  index.php index.html;**_****
  
-  **access_log /var/log/nginx/access.log;**
-  **error_log /var/log/nginx/error.log;**
+  ****_**access_log /var/log/nginx/access.log;**_****
+  ****_**error_log /var/log/nginx/error.log;**_****
  
-  **client_max_body_size 20M;**
-  **location / {**
-    **try_files $uri $uri/ /index.php?$args;**
-  **}**
+  ****_**client_max_body_size 20M;**_****
+  ****_**location / {**_****
+    ****_**try_files $uri $uri/ /index.php?$args;**_****
+  ****_**}**_****
  
-  **location ~ \.php$ {**
-    **try_files $uri =404;**
-    **include /etc/nginx/fastcgi_params;**
-    **fastcgi_pass  127.0.0.1:9000;**
-    **fastcgi_index   index.php;**
-    **fastcgi_param PHP_VALUE "upload_max_filesize=128M \n post_max_size=128M";**
-    **fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;**
-    **fastcgi_buffer_size 16k;**
-    **fastcgi_buffers 4 16k;**
-   **}**
-**}**
+  ****_**location ~ \.php$ {**_****
+    ****_**try_files $uri =404;**_****
+    ****_**include /etc/nginx/fastcgi_params;**_****
+    ****_**fastcgi_pass  127.0.0.1:9000;**_****
+    ****_**fastcgi_index   index.php;**_****
+    ****_**fastcgi_param PHP_VALUE "upload_max_filesize=128M \n post_max_size=128M";**_****
+    ****_**fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;**_****
+    ****_**fastcgi_buffer_size 16k;**_****
+    ****_**fastcgi_buffers 4 16k;**_****
+   ****_**}**_****
+****_**}**_****
  
 **sudo systemctl restart nginx**
  
