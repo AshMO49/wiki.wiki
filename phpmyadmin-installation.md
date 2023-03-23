@@ -3,19 +3,18 @@
 **Source:- https://www.microhost.com/docs/tutorial/how-to-install-latest-mysql-5-7-on-centos-7/**
  
 ## INSTALLATION OF MYSQL:
-               To download the latest version of MySQL, add the MySQL Yum repository to the repository list of your respective Linux distribution system.
-## **wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm**
+**wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm**
  
 You have downloaded the package with above command now for installation of those packages please use the following command:
 **sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm**
  
  
 for the installation of MySql server.
-## **sudo yum install mysql-community-server -y **
+**sudo yum install mysql-community-server -y **
 the MySQL has been successfully installed. We will start the service of MySQL with the following command.
-## **sudo systemctl start mysqld**
+**sudo systemctl start mysqld**
 Before proceeding further, we will copy the temporary password with the following command.
-## **grep 'temporary password' /var/log/mysqld.log**
+**grep 'temporary password' /var/log/mysqld.log**
 Then;
 **sudo mysql_secure_installation**
  
@@ -107,13 +106,23 @@ The MySQL community server has been installed on your system. Now run the follow
 sudo mysql_secure_installation 
  
 Enter the root password found in the above step, then set a new password for the MySQL root account. Next, follow the onscreen instructions and Press Y for all other operations to apply improved security.
+
 Enter password for user root: [Enter current root password]
+
 New password: [Enter a new root password]
+
 Re-enter new password: [Re-Enter the new root password]
+
 Estimated strength of the password: 100
+
  Change the password for root ? ((Press y|Y for Yes, any other key for No) : n
+
 Remove anonymous users? (Press y|Y for Yes, any other key for No) : y
+
 Disallow root login remotely? (Press y|Y for Yes, any other key for No) : y
+
 Remove test database and access to it? (Press y|Y for Yes, any other key for No) : y
+
 Reload privilege tables now? (Press y|Y for Yes, any other key for No) : y
+
 All done!
