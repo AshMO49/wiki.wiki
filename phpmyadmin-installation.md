@@ -4,18 +4,18 @@
  
 ## INSTALLATION OF MYSQL:
                To download the latest version of MySQL, add the MySQL Yum repository to the repository list of your respective Linux distribution system.
-**wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm**
+## **wget https://dev.mysql.com/get/mysql57-community-release-el7-11.noarch.rpm**
  
 You have downloaded the package with above command now for installation of those packages please use the following command:
 **sudo yum localinstall mysql57-community-release-el7-11.noarch.rpm**
  
  
 for the installation of MySql server.
-**sudo yum install mysql-community-server -y **
+## **sudo yum install mysql-community-server -y **
 the MySQL has been successfully installed. We will start the service of MySQL with the following command.
-**sudo systemctl start mysqld**
+## **sudo systemctl start mysqld**
 Before proceeding further, we will copy the temporary password with the following command.
-**grep 'temporary password' /var/log/mysqld.log**
+## **grep 'temporary password' /var/log/mysqld.log**
 Then;
 **sudo mysql_secure_installation**
  
